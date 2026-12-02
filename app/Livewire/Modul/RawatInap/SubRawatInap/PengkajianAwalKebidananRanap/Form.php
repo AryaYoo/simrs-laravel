@@ -486,7 +486,22 @@ class Form extends Component
             'kd_dokter.required' => 'Dokter DPJP harus dipilih.',
         ]);
 
-        $this->validateLock($this->regPeriksa->fresh());
+        try {
+            $lockModel = $this->isEditMode
+                ? $repository->getByNoRawat($this->noRawat)
+                : $this->regPeriksa->fresh();
+            $this->validateLock($lockModel);
+        } catch (\Exception $e) {
+            if (str_contains($e->getMessage(), 'CONCURRENCY_ERROR')) {
+                return;
+            }
+            $this->dispatch('swal', [
+                'title' => 'Konflik Data!',
+                'text'  => $e->getMessage(),
+                'icon'  => 'warning',
+            ]);
+            return;
+        }
 
         try {
             $attributes = [
