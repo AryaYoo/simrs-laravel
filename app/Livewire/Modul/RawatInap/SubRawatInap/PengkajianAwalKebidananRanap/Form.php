@@ -340,7 +340,12 @@ class Form extends Component
         }
 
         $this->nmPetugas1 = $data->petugas1->nama ?? '';
-        $this->nmPetugas2 = $data->petugas2->nama ?? '';
+        if ($this->nip2 === '-') {
+            $this->nip2 = '';
+            $this->nmPetugas2 = '';
+        } else {
+            $this->nmPetugas2 = $data->petugas2->nama ?? '';
+        }
         $this->nmDokter = $data->dokter->nm_dokter ?? '';
 
         // SOP #1: Initialize Optimistic Lock
@@ -475,11 +480,9 @@ class Form extends Component
         $this->validate([
             'tanggal'   => 'required',
             'nip1'      => 'required',
-            'nip2'      => 'required',
             'kd_dokter' => 'required',
         ], [
             'nip1.required'      => 'Pengkaji 1 harus dipilih.',
-            'nip2.required'      => 'Pengkaji 2 harus dipilih.',
             'kd_dokter.required' => 'Dokter DPJP harus dipilih.',
         ]);
 
@@ -550,6 +553,11 @@ class Form extends Component
             $data = ['no_rawat' => $this->noRawat];
             foreach ($attributes as $attr) {
                 $data[$attr] = $this->$attr ?? '';
+            }
+
+            // Fallback nip2 ke '-' (sesuai FK petugas di SIMRS Khanza) bila pengkaji 2 dikosongkan
+            if (empty($data['nip2'])) {
+                $data['nip2'] = '-';
             }
 
             // Ensure fall risk & nutrition totals are calculated

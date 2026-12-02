@@ -90,7 +90,7 @@
 
                     {{-- Petugas 2 --}}
                     <div class="relative">
-                        <flux:input wire:model.live.debounce.300ms="petugas2Search" label="Pengkaji 2 (NIP/Nama)" placeholder="Ketik nama atau NIP..." icon="magnifying-glass" />
+                        <flux:input wire:model.live.debounce.300ms="petugas2Search" label="Pengkaji 2 (NIP/Nama - Opsional)" placeholder="Ketik nama atau NIP..." icon="magnifying-glass" />
                         @if(!empty($petugas2Results) && count($petugas2Results) > 0)
                             <div class="absolute z-[60] left-0 right-0 mt-1 bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl shadow-xl max-h-48 overflow-y-auto">
                                 @foreach($petugas2Results as $p)

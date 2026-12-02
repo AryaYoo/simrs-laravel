@@ -63,8 +63,9 @@ class CetakPengkajianAwalKebidananRanapController extends Controller
             . " | Pengkaji 1: {$namaPetugas1}"
             . " | Tgl: {$pengkajian->tanggal}";
 
-        $namaPetugas2 = $pengkajian->petugas2->nama ?? $pengkajian->nip2;
-        $qrPetugas2 = !empty($namaPetugas2)
+        $hasPetugas2 = !empty($pengkajian->nip2) && $pengkajian->nip2 !== '-';
+        $namaPetugas2 = $hasPetugas2 ? ($pengkajian->petugas2->nama ?? $pengkajian->nip2) : null;
+        $qrPetugas2 = $hasPetugas2
             ? "Dokumen Valid Pengkajian Awal Keperawatan Kebidanan & Kandungan {$instansi}"
                 . " | No. Rawat: {$pengkajian->no_rawat}"
                 . " | Pengkaji 2: {$namaPetugas2}"
