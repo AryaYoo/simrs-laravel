@@ -57,6 +57,7 @@
                     { label: 'RM Operasi', children: [
                         { label: 'Pengkajian Pre Induksi', url: '#' },
                         { label: 'Check List Pre Operasi', url: '{{ route('modul.rawat-inap.sub-rawat-inap.checklist-pre-operasi', str_replace('/', '-', $no_rawat)) }}' },
+                        { label: 'Penanda Area Operasi', url: '{{ route('modul.rawat-inap.sub-rawat-inap.penanda-area-operasi', str_replace('/', '-', $no_rawat)) }}', target: '_self' },
                         { label: 'Sign-In Sebelum Anestesi', url: '#' },
                         { label: 'Time-Out Sebelum Insisi', url: '#' },
                         { label: 'Sign-Out Sebelum Menutup Luka', url: '#' },
